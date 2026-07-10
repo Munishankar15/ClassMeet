@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import api from '../services/api';
+import api, { API_BASE_URL } from '../services/api';
 import { 
     Plus, BookOpen, Loader2, ArrowRight, ClipboardCheck, Trophy, Eye, 
     CheckCircle, Bell, Clock, Calendar, Target, Sparkles, BarChart3,
@@ -1644,7 +1644,7 @@ const ClassroomDetailsView = ({
     };
 
     const openMaterial = (fileName) => {
-        window.open(`http://localhost:8080/api/materials/${encodeURIComponent(fileName)}`, '_blank');
+        window.open(`${API_BASE_URL}/api/materials/${encodeURIComponent(fileName)}`, '_blank');
     };
 
     const exams = classroomExams[classroom.id] || [];

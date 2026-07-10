@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, Link, useNavigate, useParams, useLocation, Navigate, useSearchParams } from 'react-router-dom';
-import api from '../services/api';
+import api, { API_BASE_URL } from '../services/api';
 import { 
   Plus, BookOpen, Copy, Check, Loader2, FileText, Sparkles, 
   ClipboardCheck, Trophy, Trash2, ChevronDown, ChevronUp, Users, 
@@ -1438,7 +1438,7 @@ const ClassroomDetailsView = ({ staffProfile, copyToClipboard, copiedId }) => {
     };
 
     const openMaterial = (fileName) => {
-        window.open(`http://localhost:8080/api/materials/${encodeURIComponent(fileName)}`, '_blank');
+        window.open(`${API_BASE_URL}/api/materials/${encodeURIComponent(fileName)}`, '_blank');
     };
 
     const handleDeleteFile = async (fileName) => {

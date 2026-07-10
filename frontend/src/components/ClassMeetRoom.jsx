@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import SockJS from 'sockjs-client';
 import * as StompModule from 'stompjs/lib/stomp.js';
-import api from '../services/api';
+import api, { API_BASE_URL } from '../services/api';
 import toast from 'react-hot-toast';
 
 // Fallback logic for Stomp in Vite browser environment
@@ -149,7 +149,7 @@ export default function ClassMeetRoom({ meeting, userProfile, onLeave }) {
 
         const connectWebSocket = () => {
         try {
-            const socket = new SockJS('http://localhost:8080/ws');
+            const socket = new SockJS(`${API_BASE_URL}/ws`);
             if (!Stomp || typeof Stomp.over !== 'function') {
                 throw new Error("Stomp client library is not loaded properly.");
             }
@@ -595,7 +595,7 @@ export default function ClassMeetRoom({ meeting, userProfile, onLeave }) {
     };
 
     const handleDownloadMaterial = (fileName) => {
-        window.open(`http://localhost:8080/api/materials/${fileName}`, '_blank');
+        window.open(`${API_BASE_URL}/api/materials/${fileName}`, '_blank');
     };
 
     // Recording Toggle
