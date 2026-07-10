@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome Student</h1>
+
+<h3>Join Classroom</h3>
+<input type="text" id="code" placeholder="Enter Classroom Code" />
+<br><br>
+<button onclick="joinClassroom()">Join</button>
+
+<p id="joinResult"></p>
+
+<hr>
+
+<button onclick="loadDashboard()">Check Access</button>
+<p id="result"></p>
+
+<script>
+function loadDashboard() {
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:8080/api/student/dashboard", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("result").innerText = data;
+    })
+    .catch(err => {
+        document.getElementById("result").innerText = "Access error";
+    });
+}
+
+function joinClassroom() {
+    const code = document.getElementById("code").value;
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:8080/api/student/join?code=" + code, {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("joinResult").innerText = data;
+    })
+    .catch(err => {
+        document.getElementById("joinResult").innerText =
+            "Failed to join classroom";
+    });
+}
+</script>
+
+</body>
+</html>

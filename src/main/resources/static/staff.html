@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome Staff</h1>
+<button onclick="loadDashboard()">Check Access</button>
+
+<p id="result"></p>
+
+<script>
+function loadDashboard() {
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:8080/api/staff/dashboard", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("result").innerText = data;
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand */
+  --violet-primary:    #7c3aed;
+  --violet-light:      #a855f7;
+  --violet-soft:       #f7f4ff;
+  --violet-bg:         #f0ecff;
+
+  /* Light Mode Default */
+  --bg-page:           #f0ecff;
+  --bg-card:           #ffffff;
+  --bg-surface:        #f7f4ff;
+  --bg-elevated:       #fdfcff;
+  --border-color:      #e8e0ff;
+  --text-primary:      #0f0a1e;
+  --text-secondary:    #7a6f90;
+  --text-muted:        #9990b0;
+
+  /* Status */
+  --success:           #22c55e;
+  --warning:           #f59e0b;
+  --danger:            #ef4444;
+
+  /* Transitions */
+  --transition:        all 0.25s ease;
+}
+
+/* Theme Classes Overriding variables */
+
+/* 1. EMERALD MINT (Light Fresh Organic Green) */
+.theme-emerald-mint, [data-theme="theme-emerald-mint"] {
+  --violet-primary:    #059669;
+  --violet-light:      #10b981;
+  --violet-soft:       #f4faf6;
+  --violet-bg:         #ecfdf5;
+
+  --bg-page:           #f4faf6;
+  --bg-card:           #ffffff;
+  --bg-surface:        #f0fbf5;
+  --bg-elevated:       #fcfdfd;
+  --border-color:      #a7f3d0;
+  --text-primary:      #064e3b;
+  --text-secondary:    #047857;
+  --text-muted:        #6ee7b7;
+}
+
+/* 2. OCEAN BREEZE (Light Tech Royal Blue) */
+.theme-ocean-breeze, [data-theme="theme-ocean-breeze"] {
+  --violet-primary:    #2563eb;
+  --violet-light:      #3b82f6;
+  --violet-soft:       #eff6ff;
+  --violet-bg:         #dbeafe;
+
+  --bg-page:           #f0f7ff;
+  --bg-card:           #ffffff;
+  --bg-surface:        #f3f8fc;
+  --bg-elevated:       #fcfdfe;
+  --border-color:      #bfdbfe;
+  --text-primary:      #1e3a8a;
+  --text-secondary:    #1d4ed8;
+  --text-muted:        #93c5fd;
+}
+
+/* Dark theme root base variables */
+[data-theme="dark"], .dark {
+  --bg-page:           #18141f;
+  --bg-card:           #18141f;
+  --bg-surface:        #1e1830;
+  --bg-elevated:       #1a1430;
+  --border-color:      #2e2040;
+  --text-primary:      #f0ecff;
+  --text-secondary:    #d0c8f0;
+  --text-muted:        #5a4e72;
+}
+
+/* 3. CYBER MIDNIGHT (Dark Neon Violet / Indigo) */
+.theme-cyber-midnight, [data-theme="theme-cyber-midnight"] {
+  --violet-primary:    #8b5cf6;
+  --violet-light:      #a78bfa;
+  --violet-soft:       #2e1065;
+  --violet-bg:         #4c1d95;
+
+  --bg-page:           #06050d;
+  --bg-card:           #0d0a1b;
+  --bg-surface:        #141026;
+  --bg-elevated:       #0d0a1b;
+  --border-color:      #211c3c;
+  --text-primary:      #f5f3ff;
+  --text-secondary:    #c4b5fd;
+  --text-muted:        #6d28d9;
+}
+
+/* 4. CHARCOAL VIOLET (Dark Charcoal / Warm Purple) */
+.theme-charcoal-violet, [data-theme="theme-charcoal-violet"] {
+  --violet-primary:    #a855f7;
+  --violet-light:      #c084fc;
+  --violet-soft:       #2e1b4e;
+  --violet-bg:         #49287a;
+
+  --bg-page:           #0e0e0e;
+  --bg-card:           #171717;
+  --bg-surface:        #242424;
+  --bg-elevated:       #171717;
+  --border-color:      #333333;
+  --text-primary:      #f5f3ff;
+  --text-secondary:    #d8b4fe;
+  --text-muted:        #6b5c7c;
+}
+
+/* 5. TRIBER LIGHT (Grayscale Minimalist Light) */
+.theme-triber-light, [data-theme="theme-triber-light"] {
+  --violet-primary:    #0f0f10;
+  --violet-light:      #2e2e30;
+  --violet-soft:       #f5f5f7;
+  --violet-bg:         #e5e5ea;
+
+  --bg-page:           #f5f5f7;
+  --bg-card:           #ffffff;
+  --bg-surface:        #fafafa;
+  --bg-elevated:       #ffffff;
+  --border-color:      #d1d1d6;
+  --text-primary:      #000000;
+  --text-secondary:    #3a3a3c;
+  --text-muted:        #8e8e93;
+}
+
+/* 6. TRIBER DARK (Grayscale Minimalist Dark) */
+.theme-triber-dark, [data-theme="theme-triber-dark"] {
+  --violet-primary:    #ffffff;
+  --violet-light:      #d1d1d6;
+  --violet-soft:       #1c1c1e;
+  --violet-bg:         #2c2c2e;
+
+  --bg-page:           #0e0e0f;
+  --bg-card:           #1c1c1e;
+  --bg-surface:        #2c2c2e;
+  --bg-elevated:       #1c1c1e;
+  --border-color:      #3a3a3c;
+  --text-primary:      #ffffff;
+  --text-secondary:    #aeaeb2;
+  --text-muted:        #636366;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+    font-family: 'DM Sans', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    @apply antialiased;
+  }
+  
+  h1, h2, h3, h4, .font-serif, .stat-number {
+    font-family: 'DM Serif Display', serif;
+  }
+}
+
+/* Custom CSS classes for AI-Classroom project specs */
+
+.main-container {
+  background-color: var(--bg-page);
+  transition: var(--transition);
+}
+
+.custom-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.custom-panel {
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  padding: 16px;
+  transition: var(--transition);
+}
+
+.custom-chip {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 10px;
+  transition: var(--transition);
+}
+
+.custom-chip.active {
+  background-color: var(--violet-primary);
+  border-color: var(--violet-primary);
+  color: #ffffff;
+}
+
+.status-pill {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+.status-success {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.status-warning {
+  background-color: rgba(124, 58, 237, 0.15);
+  color: var(--violet-primary);
+}
+
+.status-danger {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.btn-primary {
+  background-color: var(--violet-primary);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: var(--violet-light);
+  transform: scale(1.02);
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--violet-primary);
+  color: var(--violet-primary);
+  background-color: transparent;
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
+.btn-icon {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background-color: var(--bg-surface);
+  color: var(--violet-primary);
+}
+
+/* Live Pulse Indicator */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #22c55e;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.6);
+  }
+}
+
+/* Neon Glow (Dark Mode only) */
+.dark-glow {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.25), 0 0 60px rgba(124, 58, 237, 0.1);
+}
